@@ -1,0 +1,41 @@
+{
+  "timezone": "Asia/Shanghai",
+  "databasePath": "./data/workpulse.sqlite",
+  "apiToken": "${WORKPULSE_API_TOKEN}",
+  "host": "127.0.0.1",
+  "port": 8787,
+  "reminderLeadMinutes": 30,
+  "quietHours": {
+    "start": "22:00",
+    "end": "08:00"
+  },
+  "retry": {
+    "maxAttempts": 3,
+    "baseDelayMs": 1000,
+    "maxDelayMs": 60000
+  },
+  "digest": {
+    "periodHours": 24,
+    "maxChars": 3500,
+    "channels": []
+  },
+  "adapters": {
+    "qq": {
+      "type": "onebot",
+      "endpoint": "${ONEBOT_HTTP_URL}",
+      "accessToken": "${ONEBOT_ACCESS_TOKEN}",
+      "targetType": "${ONEBOT_TARGET_TYPE}",
+      "targetId": "${ONEBOT_TARGET_ID}"
+    },
+    "feishu": {
+      "type": "feishu",
+      "webhookUrl": "${FEISHU_WEBHOOK_URL}"
+    },
+    "dingtalk": {
+      "type": "dingtalk",
+      "webhookUrl": "${DINGTALK_WEBHOOK_URL}",
+      "signSecret": "${DINGTALK_SIGN_SECRET}"
+    }
+  },
+  "notificationChannels": ["feishu", "dingtalk", "qq"]
+}

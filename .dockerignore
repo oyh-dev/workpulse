@@ -1,0 +1,7 @@
+.git
+data
+*.sqlite*
+.env
+config/workpulse.json
+test
+benchmarks

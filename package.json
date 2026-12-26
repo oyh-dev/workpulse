@@ -1,0 +1,36 @@
+{
+  "name": "workpulse",
+  "version": "0.1.0",
+  "description": "可扩展的工作通知、任务提醒与日报摘要机器人：核心与 OneBot / 飞书 / 钉钉出站通道解耦",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "workpulse": "./bin/workpulse.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "config/example.config.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "benchmark": "node benchmarks/throughput.js",
+    "demo": "node examples/demo.js",
+    "start": "node bin/workpulse.js serve --config config/workpulse.json"
+  },
+  "keywords": [
+    "workflow",
+    "notification",
+    "reminder",
+    "digest",
+    "onebot",
+    "feishu",
+    "dingtalk"
+  ]
+}

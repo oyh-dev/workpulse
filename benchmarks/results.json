@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-26T04:01:29.738Z",
+  "node": "v24.21.0",
+  "platform": "win32 x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500H",
+  "logicalCpus": 16,
+  "events": 2000,
+  "channels": [
+    "qqMock",
+    "feishuMock",
+    "dingtalkMock"
+  ],
+  "measurements": {
+    "ingestMs": 782.58,
+    "ingestEventsPerSecond": 2555.6,
+    "reminderSelectionAndEnqueueMs": 2400.52,
+    "inMemoryDeliveryMs": 2508.89,
+    "deliveriesPerSecond": 2391.5,
+    "flushBatches": 12,
+    "duplicateReplayMs": 64.58
+  },
+  "outcomes": {
+    "eventsStored": 2000,
+    "remindersEnqueued": 6000,
+    "deliveriesSent": 6000,
+    "duplicateReplaysSuppressed": 2000,
+    "repeatTickNewDeliveries": 0,
+    "repeatFlushProcessed": 0
+  },
+  "invariants": {
+    "eventsExactlyOnce": true,
+    "allDuplicateReplaysSuppressed": true,
+    "reminderFanoutComplete": true,
+    "deliveriesComplete": true,
+    "repeatTickCreatesNothing": true,
+    "repeatFlushSendsNothing": true
+  },
+  "scope": "本机 SQLite WAL + 内存适配器；不包含网络、平台限流或真实用户流量。"
+}

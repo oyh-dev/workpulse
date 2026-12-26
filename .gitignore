@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+config/workpulse.json
+*.log
+*.sqlite
+*.sqlite-*
+coverage/
+.DS_Store
