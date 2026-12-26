@@ -183,7 +183,7 @@ npm run benchmark -- 2000
 
 最近一次本地结果（2026-12-26，Windows x64，Node v24.21.0，SQLite WAL）：
 
-- **34 项测试全部通过**：事件校验、SQLite 持久化、幂等、完成状态、提醒阶段、告警等级、静默时段（含跨夜）、时区、指数退避、死信、缺失通道、渠道请求体与签名、网络错误脱敏、HTTP 鉴权与 API 往返、配置校验、CLI。外部 webhook 请求使用注入的 stub，不代表真实飞书/钉钉/QQ 账号已验收；CI 工作流仅配置，未在远端运行。
+- **34 项测试全部通过**：事件校验、SQLite 持久化、幂等、完成状态、提醒阶段、告警等级、静默时段（含跨夜）、时区、指数退避、死信、缺失通道、渠道请求体与签名、网络错误脱敏、HTTP 鉴权与 API 往返、配置校验、CLI。外部 webhook 请求使用注入的 stub，不代表真实飞书/钉钉/QQ 账号已验收。GitHub Actions 已在 Ubuntu 上对 Node.js 22 与 24 两个版本运行通过（[首次运行](https://github.com/oyh-dev/workpulse/actions/runs/51894194063)）。
 - **合成基准 2,000 个任务 × 3 个内存渠道**：顺序入库 782.58 ms（2,555.6 事件/秒）；首次扫描并写 6,000 条 outbox 提醒 2,400.52 ms；12 批内存投递 2,508.89 ms（2,391.5 条/秒）；2,000 次重复回放被抑制，耗时 64.58 ms；再次 tick/flush 新增和发送均为 0。
 - 环境：13th Gen Intel Core i5-13500H，16 逻辑核。以上是**单机合成负载**，不是线上吞吐、真实网络延迟、业务提效百分比或用户规模；内存适配器不经历平台限流和网络开销。完整原始输出见 [`benchmarks/results.json`](benchmarks/results.json)，可复现脚本见 [`benchmarks/throughput.js`](benchmarks/throughput.js)。
 
